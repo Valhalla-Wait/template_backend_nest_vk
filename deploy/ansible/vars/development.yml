@@ -1,0 +1,4 @@
+CONTAINER_PORT: 7136
+NETWORK_NAME: development_vk_axe
+CONTAINER_NAME: development_vk_axe_api
+TEMPORARY_PROJECT_DIRECTORY: ./development-vk-axe-api

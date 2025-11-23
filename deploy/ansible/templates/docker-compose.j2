@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  migrations:
+    image: {{ IMAGE_TAG }}
+    container_name: "{{ CONTAINER_NAME }}_migrations"
+    command: sh /opt/prestart.sh && npm run migration:run
+    networks:
+      - {{ NETWORK_NAME }}
+    environment:
+      APP_ENV: "{{ APP_ENV }}"
+
+  api:
+    restart: always
+    image: {{ IMAGE_TAG }}
+    container_name: {{ CONTAINER_NAME }}
+    ports: 
+      - "{{ CONTAINER_PORT }}:8888"
+    networks:
+      - {{ NETWORK_NAME }}
+    environment:
+      APP_ENV: "{{ APP_ENV }}"
+
+networks:
+  {{ NETWORK_NAME }}:
+    external: true
